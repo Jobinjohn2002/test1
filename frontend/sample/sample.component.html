@@ -1,0 +1,92 @@
+<style type="text/css">
+  .modalBackground {
+    background-color: Black;
+    filter: alpha(opacity=80);
+    opacity: 0.8;
+    z-index: 10000;
+  }
+</style>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>ID</th>
+      <th>ProductName</th>
+      <th>ProductPrice</th>
+      <th>
+        <table>
+          <tr>
+            <td colspan="1">
+              <label>CARRIER</label>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <input type="text" class="text" [(ngModel)]="carrierSearchTerm">
+            </td>
+            <td>
+              <button class="btn" (click)="searchCarrier()">Go</button>
+            </td>
+          </tr>
+        </table>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of productList">
+      <td>
+        <img src="assets/addtocart.gif" (click)="openModal(item)" style="cursor: pointer;" />
+      </td>
+      <td>{{ item.productID }}</td>
+      <td>{{ item.productName }}</td>
+      <td>{{ item.productPrice | currency }}</td>
+      <td>{{ item.carrier }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="modal" *ngIf="showModal">
+  <div class="modal-content">
+    <span class="close" (click)="closeModal()">&times;</span>
+    <p>Quantity:</p>
+    <input type="number" [(ngModel)]="quantity">
+    <button (click)="addToCart()">Add to Cart</button>
+    <button (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="popup" *ngIf="showPopup">
+  <div class="popup-content">
+    <button style="display: none;" #showPopupButton></button>
+    <div class="header1">
+      <table>
+        <tr>
+          <td>Item</td>
+          <td>{{ selectedItem?.productName }}</td>
+        </tr>
+        <tr>
+          <td colspan="1">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vendor Number</th>
+                  <th>Vendor Name</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let vendor of vendorList">
+                  <td>{{ vendor.po_Supplier_No }}</td>
+                  <td>{{ vendor.po_Supplier }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      </table>
+      <div>
+        <button class="btn" (click)="closePopup()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
